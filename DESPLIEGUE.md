@@ -13,7 +13,7 @@ node scripts/verify-sources.mjs
 npm run eval -- --dry-run
 ```
 
-Resultado esperado: 36/36 pruebas en verde en `workerd` local con Durable Object SQLite real, y 38/38 fichas verificadas contra sus fuentes.
+Resultado esperado: 37/37 pruebas en verde en `workerd` local con Durable Object SQLite real, y 38/38 fichas verificadas contra sus fuentes.
 
 ## 2. Verificar que la cuenta está en el plan gratuito (sin tarjeta)
 

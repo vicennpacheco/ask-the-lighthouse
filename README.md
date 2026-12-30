@@ -31,6 +31,20 @@ Model: `@cf/google/gemma-4-26b-a4b-it` ([model catalog](https://developers.cloud
 - Worst-case consumption per question: `2,160 × 9,091 / 1e6 + 64 × 27,273 / 1e6 = 19.64 + 1.75 =` **21.38 neurons/question** (typical ~13.9 neurons/question).
 - Global daily cap (`DAILY_GLOBAL_LIMIT = 350`): worst-case `350 × 21.38 =` **7,483 neurons/day** (74.8% of the 10,000-neuron free cap, leaving a 2,517-neuron safety margin).
 
+## Results with the real model
+
+Measured on 2026-12-30 through the Workers AI REST API, with the same prompt, schema and validation as the Worker:
+
+- **60 questions written before seeing any result** (`evaluacion/preguntas.json`): 59/60 passed. The miss picked the right card but answered a Spanish question with typos in English.
+- **30 extra questions written by a second AI model that reviewed the code** (`evaluacion/preguntas-director.json`): 27/30 matched exactly what was expected. Two answered "I don't have that written down" when a card existed, and one added a card that was not needed. None gave a false answer.
+- Real use was about 10 neurons per question, below the worst case used to set the daily cap.
+
+These are small, hand-written sets, so they do not prove how it behaves with every question.
+
+## Authorship
+
+The idea is Vicente Pacheco Aguilera's. AI agents wrote the code under his supervision.
+
 ## Project layout
 
 - `src/cards.json` — 38 bilingual fact cards with exact sources (`sitio/index.html` or public GitHub README lines).
@@ -46,9 +60,13 @@ Model: `@cf/google/gemma-4-26b-a4b-it` ([model catalog](https://developers.cloud
 ## Commands
 
 ```bash
-npm test                                # Run all 36 Vitest + workerd/SQLite DO tests (offline, no CF login)
+npm test                                # Run all 37 Vitest + workerd/SQLite DO tests (offline, no CF login)
 node scripts/verify-sources.mjs         # Check every figure, date and URL in cards.json against its source
 npm run eval -- --dry-run               # Check prompt/schema size and eval loader without calling Cloudflare
 npm run dev                             # Local dev server (dev env; Workers AI uses remote binding)
 npm run deploy                          # Deploy production Worker (see DESPLIEGUE.md)
 ```
+
+## License
+
+[MIT](LICENSE)
