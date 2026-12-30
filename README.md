@@ -30,6 +30,7 @@ Model: `@cf/google/gemma-4-26b-a4b-it` ([model catalog](https://developers.cloud
 - Measured worst-case payload (38-card catalog + instructions + 300-char Spanish question + strict JSON schema): 5,173 message chars + 857 schema chars -> conservatively estimated at **2,160 input tokens** (~3 chars/token + 150 overhead tokens) and **64 output tokens** (`max_completion_tokens: 64`).
 - Worst-case consumption per question: `2,160 × 9,091 / 1e6 + 64 × 27,273 / 1e6 = 19.64 + 1.75 =` **21.38 neurons/question** (typical ~13.9 neurons/question).
 - Global daily cap (`DAILY_GLOBAL_LIMIT = 350`): worst-case `350 × 21.38 =` **7,483 neurons/day** (74.8% of the 10,000-neuron free cap, leaving a 2,517-neuron safety margin).
+- If Workers AI hangs for 3.5 s or fails, the Worker sends the question once more and keeps the first answer. That retry can use neurons too, so the figure above holds for days without many retries. On the Free plan, going over the allocation stops the live answers until 00:00 UTC; it does not cost money.
 
 ## Results with the real model
 

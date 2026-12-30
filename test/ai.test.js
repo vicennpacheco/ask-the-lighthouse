@@ -153,6 +153,38 @@ describe("AI prompt construction and response validation", () => {
     expect(rTimeout.code).toBe("AI_TIMEOUT");
   });
 
+  it("tries once more when the first request hangs or fails, and only then", async () => {
+    const good = { response: { ids: ["esa-result"], lang: "en" } };
+    const hang = () => new Promise(() => {});
+    const fail = async () => {
+      throw new Error("5026: inference timed out");
+    };
+    const ask = async (...replies) => {
+      const run = vi.fn();
+      for (const reply of replies) run.mockImplementationOnce(reply);
+      const answer = await classifyQuestion({ run }, DEFAULT_MODEL, "Did ESA pass?", 400, 30);
+      return { answer, calls: run.mock.calls.length };
+    };
+
+    const healthy = await ask(async () => good);
+    expect(healthy.answer.cards).toHaveLength(1);
+    expect(healthy.calls).toBe(1);
+
+    for (const broken of [hang, fail]) {
+      const saved = await ask(broken, async () => good);
+      expect(saved.answer.cards).toHaveLength(1);
+      expect(saved.calls).toBe(2);
+    }
+
+    // A slow first answer still counts if the second request hangs.
+    const slow = await ask(() => new Promise((resolve) => setTimeout(resolve, 80, good)), hang);
+    expect(slow.answer.cards).toHaveLength(1);
+
+    const down = await ask(fail, fail);
+    expect(down.answer).toEqual({ ok: false, code: "AI_UNAVAILABLE" });
+    expect(down.calls).toBe(2);
+  });
+
   it("estimates worst-case neurons below 25 per question for Gemma 4 26B A4B", () => {
     const est = estimateWorstCaseNeurons();
     expect(est.worstCaseNeurons).toBeGreaterThan(5);

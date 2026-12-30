@@ -128,7 +128,8 @@ describe("Red-team security regressions", () => {
     // 4th request must hit 429 global limit without calling AI again.
     const fourth = await ask(testEnv, { question: "Who is Vicente?" }, { "CF-Connecting-IP": "198.51.100.99" });
     expect(fourth.status).toBe(429);
-    expect(aiRun).toHaveBeenCalledTimes(3);
+    // Three accepted questions, each tried twice; the rejected fourth adds none.
+    expect(aiRun).toHaveBeenCalledTimes(6);
   });
 
   it("still enforces all limits when Origin header is omitted (CORS is not authentication)", async () => {

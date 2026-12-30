@@ -10,6 +10,7 @@ import { MAX_QUESTION_CHARS, detectFallbackLanguage } from "./validation.js";
 
 export const DEFAULT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
 export const MAX_COMPLETION_TOKENS = 64;
+export const RETRY_AFTER_MS = 3500;
 
 // Official Cloudflare Workers AI pricing for @cf/google/gemma-4-26b-a4b-it:
 // $0.10 / 1M input tokens (9,091 neurons/M) and $0.30 / 1M output tokens (27,273 neurons/M),
@@ -175,13 +176,44 @@ function isJsonModeRejection(error) {
   return /json mode couldn't be met/i.test(msg);
 }
 
-export async function classifyQuestion(aiBinding, model, question, timeoutMs = 10000) {
+// Workers AI answers in about a second but now and then one request hangs.
+// If the first try fails or is slow, send a second one and keep whichever answers first.
+async function askWithRetry(ask, retryAfterMs) {
+  const LATE = Symbol("late");
+  const first = ask();
+  let timerId;
+  const slow = new Promise((resolve) => {
+    timerId = setTimeout(resolve, retryAfterMs, LATE);
+  });
+  const early = await Promise.race([first, slow]).catch(() => LATE);
+  clearTimeout(timerId);
+  if (early !== LATE) return early;
+  return Promise.any([first, ask()]);
+}
+
+export async function classifyQuestion(
+  aiBinding,
+  model,
+  question,
+  timeoutMs = 10000,
+  retryAfterMs = RETRY_AFTER_MS,
+) {
   if (!aiBinding || typeof aiBinding.run !== "function") {
     return { ok: false, code: "AI_UNAVAILABLE" };
   }
 
   const payload = buildClassifierRequest(question);
   const chosenModel = typeof model === "string" && model.trim() ? model.trim() : DEFAULT_MODEL;
+
+  const ask = async () => {
+    try {
+      return await aiBinding.run(chosenModel, payload);
+    } catch (error) {
+      // The model answered outside the schema: that is an "I don't know", not an outage.
+      if (isJsonModeRejection(error)) return null;
+      throw error;
+    }
+  };
 
   let timerId;
   const timeoutPromise = new Promise((_, reject) => {
@@ -193,14 +225,11 @@ export async function classifyQuestion(aiBinding, model, question, timeoutMs = 1
   });
 
   try {
-    const raw = await Promise.race([aiBinding.run(chosenModel, payload), timeoutPromise]);
+    const raw = await Promise.race([askWithRetry(ask, retryAfterMs), timeoutPromise]);
     return resolveModelAnswer(raw, question);
   } catch (error) {
     if (error?.code === "AI_TIMEOUT") {
       return { ok: false, code: "AI_TIMEOUT" };
-    }
-    if (isJsonModeRejection(error)) {
-      return buildUnknownPayload(detectFallbackLanguage(question));
     }
     return { ok: false, code: "AI_UNAVAILABLE" };
   } finally {
