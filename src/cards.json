@@ -1,0 +1,540 @@
+[
+  {
+    "id": "about-vicente",
+    "topic": "Who Vicente Pacheco Aguilera is, role, university, location in Malaga Spain",
+    "en": "Vicente Pacheco Aguilera is a second-year Software Engineering student at Universidad de Málaga, based in Málaga, Spain. His portfolio covers four software projects spanning satellite telemetry evaluation, developer tooling, a family PWA and automated web QA.",
+    "es": "Vicente Pacheco Aguilera estudia segundo curso de Ingeniería del Software en la Universidad de Málaga y reside en Málaga, España. Su portfolio reúne cuatro proyectos de software que abarcan evaluación de telemetría satelital, herramientas para desarrolladores, una PWA familiar y pruebas web automatizadas.",
+    "link": null,
+    "sources": [
+      "sitio/index.html:L7",
+      "sitio/index.html:L122-L123",
+      "sitio/index.html:L459"
+    ]
+  },
+  {
+    "id": "availability",
+    "topic": "Internship availability, when Vicente is available to work, summer 2027",
+    "en": "Vicente is available for a full-time internship in summer 2027. He is currently based in Málaga, Spain.",
+    "es": "Vicente está disponible para unas prácticas a jornada completa en verano de 2027. Actualmente reside en Málaga, España.",
+    "link": {
+      "url": "mailto:vpa.2007.vpa@gmail.com",
+      "labelEn": "Email Vicente",
+      "labelEs": "Escribir a Vicente"
+    },
+    "sources": [
+      "sitio/index.html:L124",
+      "sitio/index.html:L459-L460"
+    ]
+  },
+  {
+    "id": "education-uma",
+    "topic": "Current university degree at Universidad de Malaga, Software Engineering 2025-2029",
+    "en": "Vicente is in his second year of a B.Eng. in Software Engineering at Universidad de Málaga (2025 to 2029).",
+    "es": "Vicente cursa segundo año del Grado en Ingeniería del Software en la Universidad de Málaga (2025 a 2029).",
+    "link": null,
+    "sources": [
+      "sitio/index.html:L123",
+      "sitio/index.html:L432"
+    ]
+  },
+  {
+    "id": "education-erasmus",
+    "topic": "Erasmus exchange in Warsaw University of Technology 2027-2028",
+    "en": "Vicente has been accepted to study a full academic year at Warsaw University of Technology through Erasmus+ from 2027 to 2028.",
+    "es": "Vicente ha sido aceptado para cursar un año académico completo en la Warsaw University of Technology mediante Erasmus+, de 2027 a 2028.",
+    "link": null,
+    "sources": [
+      "sitio/index.html:L433"
+    ]
+  },
+  {
+    "id": "education-patoka",
+    "topic": "High school diploma at Patoka High School Illinois, May 2025, GPA 4.0",
+    "en": "In May 2025, Vicente earned a US High School Diploma at Patoka High School in Illinois with a 4.0/4.0 GPA. He received Honor Roll, Excellence in Science and Best in Class recognition.",
+    "es": "En mayo de 2025, Vicente obtuvo el US High School Diploma en Patoka High School (Illinois) con una media de 4.0/4.0. Recibió los reconocimientos Honor Roll, Excellence in Science y Best in Class.",
+    "link": null,
+    "sources": [
+      "sitio/index.html:L431"
+    ]
+  },
+  {
+    "id": "languages",
+    "topic": "Spoken languages: native Spanish and C1 English Aptis ESOL British Council",
+    "en": "Spanish is Vicente's native language. He holds a C1 certificate in English (Aptis ESOL, British Council, October 2026).",
+    "es": "El español es la lengua materna de Vicente. Cuenta con un nivel C1 de inglés certificado por el British Council (Aptis ESOL, octubre de 2026).",
+    "link": null,
+    "sources": [
+      "sitio/index.html:L444"
+    ]
+  },
+  {
+    "id": "skills-code",
+    "topic": "Programming languages: Python, TypeScript, JavaScript, Java, C, SQL, R",
+    "en": "Vicente works with Python, TypeScript, JavaScript, Java, C, SQL and R.",
+    "es": "Vicente trabaja con Python, TypeScript, JavaScript, Java, C, SQL y R.",
+    "link": null,
+    "sources": [
+      "sitio/index.html:L442"
+    ]
+  },
+  {
+    "id": "skills-tools",
+    "topic": "Developer tools and libraries: Playwright, Node.js, Git, pandas, scikit-learn, Streamlit, Azure Data Explorer, MCP, Claude Code",
+    "en": "His toolset includes Playwright, Node.js, Git, pandas, scikit-learn, Streamlit, Azure Data Explorer, MCP servers and Claude Code.",
+    "es": "Entre sus herramientas están Playwright, Node.js, Git, pandas, scikit-learn, Streamlit, Azure Data Explorer, servidores MCP y Claude Code.",
+    "link": null,
+    "sources": [
+      "sitio/index.html:L443"
+    ]
+  },
+  {
+    "id": "certificates",
+    "topic": "Certificates: Claude Code 101 Anthropic July 2026, Intermediate Machine Learning Kaggle March 2026",
+    "en": "Vicente holds two listed certificates: Claude Code 101 (Anthropic, July 2026) and Intermediate Machine Learning (Kaggle, March 2026).",
+    "es": "Vicente cuenta con dos certificados publicados: Claude Code 101 (Anthropic, julio de 2026) e Intermediate Machine Learning (Kaggle, marzo de 2026).",
+    "link": null,
+    "sources": [
+      "sitio/index.html:L445"
+    ]
+  },
+  {
+    "id": "hackathon",
+    "topic": "III Malackathon Universidad de Malaga, Clustering the Star Mercedes-Benz challenge",
+    "en": "At III Malackathon (Universidad de Málaga), Vicente and three teammates worked on the Mercedes-Benz challenge \"Clustering the Star\". They compared K-Means with a Gaussian mixture model, checked stability with jackknife resampling, explained segments with a Random Forest and built a Streamlit dashboard.",
+    "es": "En el III Malackathon (Universidad de Málaga), Vicente y tres compañeros abordaron el reto «Clustering the Star» de Mercedes-Benz. Compararon K-Means con un modelo de mezcla gaussiana, comprobaron la estabilidad con jackknife, explicaron los segmentos con un Random Forest y crearon un panel en Streamlit.",
+    "link": null,
+    "sources": [
+      "sitio/index.html:L406-L411"
+    ]
+  },
+  {
+    "id": "contact-email",
+    "topic": "How to contact Vicente by email vpa.2007.vpa@gmail.com",
+    "en": "You can reach Vicente by email at vpa.2007.vpa@gmail.com.",
+    "es": "Puedes escribir a Vicente por correo en vpa.2007.vpa@gmail.com.",
+    "link": {
+      "url": "mailto:vpa.2007.vpa@gmail.com",
+      "labelEn": "vpa.2007.vpa@gmail.com",
+      "labelEs": "vpa.2007.vpa@gmail.com"
+    },
+    "sources": [
+      "sitio/index.html:L126-L127",
+      "sitio/index.html:L460"
+    ]
+  },
+  {
+    "id": "contact-github",
+    "topic": "Vicente GitHub profile and public repositories link",
+    "en": "Vicente's public repositories—including ESA-ADB Audit, AST-Navigator-MCP, Nidly (baby-tracker) and QA-Bot—are on GitHub under vicennpacheco.",
+    "es": "Los repositorios públicos de Vicente —incluidos ESA-ADB Audit, AST-Navigator-MCP, Nidly (baby-tracker) y QA-Bot— están en GitHub bajo el usuario vicennpacheco.",
+    "link": {
+      "url": "https://github.com/vicennpacheco",
+      "labelEn": "GitHub (@vicennpacheco)",
+      "labelEs": "GitHub (@vicennpacheco)"
+    },
+    "sources": [
+      "sitio/index.html:L129",
+      "sitio/index.html:L165",
+      "sitio/index.html:L303",
+      "sitio/index.html:L355",
+      "sitio/index.html:L398",
+      "sitio/index.html:L463"
+    ]
+  },
+  {
+    "id": "contact-linkedin",
+    "topic": "Vicente LinkedIn profile URL",
+    "en": "Vicente's LinkedIn profile is listed in the portfolio header and contact footer.",
+    "es": "El perfil de LinkedIn de Vicente está enlazado en la cabecera y el pie de contacto del portfolio.",
+    "link": {
+      "url": "https://www.linkedin.com/in/vicente-pacheco-aguilera-89a660393",
+      "labelEn": "LinkedIn profile",
+      "labelEs": "Perfil de LinkedIn"
+    },
+    "sources": [
+      "sitio/index.html:L130",
+      "sitio/index.html:L464"
+    ]
+  },
+  {
+    "id": "projects-overview",
+    "topic": "Summary list of all four main portfolio projects",
+    "en": "The portfolio features four main projects: ESA-ADB Audit (satellite alert memory evaluation), AST-Navigator-MCP (syntax-tree MCP server for JS/TS), Nidly (real-time baby-tracking PWA) and QA-Bot (automated Playwright web auditor). It also highlights the III Malackathon Mercedes-Benz clustering challenge.",
+    "es": "El portfolio presenta cuatro proyectos principales: ESA-ADB Audit (evaluación de una memoria para alertas de satélites), AST-Navigator-MCP (servidor MCP por árbol sintáctico para JS/TS), Nidly (PWA familiar de seguimiento de bebés en tiempo real) y QA-Bot (auditor web automatizado con Playwright). También recoge el reto de clustering de Mercedes-Benz en el III Malackathon.",
+    "link": {
+      "url": "https://github.com/vicennpacheco",
+      "labelEn": "Browse repositories on GitHub",
+      "labelEs": "Ver repositorios en GitHub"
+    },
+    "sources": [
+      "sitio/index.html:L136-L153",
+      "sitio/index.html:L406-L411"
+    ]
+  },
+  {
+    "id": "assistant-about",
+    "topic": "What this assistant Ask the lighthouse is, how it works, AI security design",
+    "en": "Ask the lighthouse is this portfolio's assistant. Its preset questions run locally in your browser, and when free-text mode is connected to its Cloudflare Worker, the AI model only picks zero to three pre-written fact cards rather than generating prose—so prompt injections cannot make it invent facts.",
+    "es": "Ask the lighthouse es el asistente de este portfolio. Sus preguntas preparadas funcionan en el navegador sin red y, cuando el campo libre se conecta a su Cloudflare Worker, el modelo de IA solo elige entre cero y tres fichas ya redactadas en lugar de generar texto libre, de modo que una inyección no puede hacerle inventar datos.",
+    "link": null,
+    "sources": [
+      "chatbot/src/index.js",
+      "chatbot/src/cards.json"
+    ]
+  },
+  {
+    "id": "esa-overview",
+    "topic": "ESA-ADB Audit what it is and purpose, satellite anomaly alerts, not affiliated with ESA",
+    "en": "ESA-ADB Audit tests whether adding an operator memory after an anomaly detector can stop repeating harmless alerts on real satellite telemetry from the ESA Anomaly Detection Benchmark without hiding real faults. It is an independent student project, not affiliated with or endorsed by ESA.",
+    "es": "ESA-ADB Audit comprueba si añadir una memoria de operador tras un detector de anomalías permite evitar avisos repetidos e inofensivos en telemetría real del ESA Anomaly Detection Benchmark sin ocultar averías reales. Es un proyecto estudiantil independiente, sin afiliación ni respaldo de la ESA.",
+    "link": {
+      "url": "https://github.com/vicennpacheco/esa-adb-audit",
+      "labelEn": "ESA-ADB Audit on GitHub",
+      "labelEs": "ESA-ADB Audit en GitHub"
+    },
+    "sources": [
+      "sitio/index.html:L159-L165",
+      "sitio/index.html:L228",
+      "https://github.com/vicennpacheco/esa-adb-audit/blob/main/README.md#L5"
+    ]
+  },
+  {
+    "id": "esa-how",
+    "topic": "ESA-ADB Audit how the detector, episodes, memory and operator tool work",
+    "en": "The detector flags unusual telemetry and groups flags at most 1 hour apart into episodes, making a decision after a fixed wait and every 24 hours while active. The memory summarises the signal up to that moment and holds an alert back only if a normal past case is close enough and every known fault is further away; held-back alerts are never deleted and show the explaining case.",
+    "es": "El detector señala telemetría inusual y agrupa avisos separados como máximo 1 hora en un episodio, tomando una decisión tras una espera fija y cada 24 horas mientras dure. La memoria resume la señal hasta ese instante y retiene el aviso solo si hay un caso normal suficientemente cercano y todas las averías conocidas están más lejos; los avisos retenidos nunca se borran y muestran el caso que los explica.",
+    "link": {
+      "url": "https://github.com/vicennpacheco/esa-adb-audit",
+      "labelEn": "ESA-ADB Audit on GitHub",
+      "labelEs": "ESA-ADB Audit en GitHub"
+    },
+    "sources": [
+      "https://github.com/vicennpacheco/esa-adb-audit/blob/main/README.md#L46-L50"
+    ]
+  },
+  {
+    "id": "esa-stack",
+    "topic": "ESA-ADB Audit technologies: Python, pandas, FastAPI, uv, Parquet, MD5 pickle safety, MIT",
+    "en": "ESA-ADB Audit uses Python, pandas and FastAPI, managed with uv, and is released under the MIT License. Because the original dataset channels are pickle files that can execute code when opened, its prepare command verifies the official ZIP MD5 before converting channels to Parquet.",
+    "es": "ESA-ADB Audit está hecho con Python, pandas y FastAPI, gestionado con uv y publicado bajo licencia MIT. Como los canales originales del conjunto de datos son pickles capaces de ejecutar código al abrirse, su comando prepare comprueba el MD5 oficial del ZIP antes de convertirlos a Parquet.",
+    "link": {
+      "url": "https://github.com/vicennpacheco/esa-adb-audit",
+      "labelEn": "ESA-ADB Audit on GitHub",
+      "labelEs": "ESA-ADB Audit en GitHub"
+    },
+    "sources": [
+      "sitio/index.html:L160",
+      "https://github.com/vicennpacheco/esa-adb-audit/blob/main/README.md#L26-L35",
+      "https://github.com/vicennpacheco/esa-adb-audit/blob/main/README.md#L105",
+      "https://github.com/vicennpacheco/esa-adb-audit/blob/main/README.md#L135"
+    ]
+  },
+  {
+    "id": "esa-result",
+    "topic": "ESA-ADB Audit final test outcome: failed by one fault, 13 of 17 repeats, 2 of 36 faults, limit 1",
+    "en": "ESA-ADB Audit failed its own final test by one fault. On seven held-out years of Mission1 telemetry, run once under frozen rules, it avoided 13 of 17 repeated alerts (goal ≥ 9, and 0 of 2,000 random trials did as well), but hid 2 of 36 real faults against a limit of 1.",
+    "es": "ESA-ADB Audit suspendió su propia prueba final por una avería. En siete años reservados de Mission1, ejecutados una sola vez con reglas congeladas, evitó 13 de 17 avisos repetidos (objetivo ≥ 9 y 0 de 2.000 pruebas aleatorias lo igualaron), pero ocultó 2 de 36 averías reales frente a un límite de 1.",
+    "link": {
+      "url": "https://github.com/vicennpacheco/esa-adb-audit",
+      "labelEn": "ESA-ADB Audit on GitHub",
+      "labelEs": "ESA-ADB Audit en GitHub"
+    },
+    "sources": [
+      "sitio/index.html:L162-L164",
+      "sitio/index.html:L202-L207",
+      "https://github.com/vicennpacheco/esa-adb-audit/blob/main/README.md#L7-L12"
+    ]
+  },
+  {
+    "id": "esa-rigor",
+    "topic": "ESA-ADB Audit evaluation methodology, baselines 1/3/7 day cooldown, no look-ahead, mutation checks",
+    "en": "The evaluation compared the memory against 2,000 random-silence trials and fixed cooldowns (1 day: 0/17 repeats, 0/36 faults; 3 days: 1/17, 1/36; 7 days: 4/17, 3/36). Rules were frozen in Git before running the test once, with no look-ahead tests, deliberate-bug checks and an independent recount program that matched the counts.",
+    "es": "La evaluación comparó la memoria con 2.000 ensayos de silencio aleatorio y esperas fijas (1 día: 0/17 repetidos, 0/36 averías; 3 días: 1/17 y 1/36; 7 días: 4/17 y 3/36). Las reglas se congelaron en Git antes de ejecutar la prueba una sola vez, con pruebas sin mirar al futuro, fallos deliberados y un programa independiente de recuento que coincidió con las cifras.",
+    "link": {
+      "url": "https://github.com/vicennpacheco/esa-adb-audit",
+      "labelEn": "ESA-ADB Audit on GitHub",
+      "labelEs": "ESA-ADB Audit en GitHub"
+    },
+    "sources": [
+      "sitio/index.html:L195-L224",
+      "https://github.com/vicennpacheco/esa-adb-audit/blob/main/README.md#L56-L62"
+    ]
+  },
+  {
+    "id": "esa-limits",
+    "topic": "ESA-ADB Audit limitations, caveats, Mission2 descriptive test, not operational satellite software",
+    "en": "In Mission1, 11 of the 13 avoided repeats belonged to a single event kind, and all 19 held-back alerts relied on pre-test cases, so online learning from new answers was not proven. On Mission2 (descriptive final test), the same memory avoided 8 of 343 repeats and lost 0 of 3 faults; the repository is a research project, not software for operating satellites.",
+    "es": "En Mission1, 11 de los 13 repetidos evitados correspondieron a un solo tipo de evento y los 19 avisos retenidos usaron casos previos al test, por lo que no demostró que aprender de nuevas respuestas ayude. En Mission2 (prueba final descriptiva), la misma memoria evitó 8 de 343 repetidos y perdió 0 de 3 averías; es un proyecto de investigación, no software para operar satélites.",
+    "link": {
+      "url": "https://github.com/vicennpacheco/esa-adb-audit",
+      "labelEn": "ESA-ADB Audit on GitHub",
+      "labelEs": "ESA-ADB Audit en GitHub"
+    },
+    "sources": [
+      "https://github.com/vicennpacheco/esa-adb-audit/blob/main/README.md#L18",
+      "https://github.com/vicennpacheco/esa-adb-audit/blob/main/README.md#L125"
+    ]
+  },
+  {
+    "id": "esa-authorship",
+    "topic": "How ESA-ADB Audit was made, AI agents wrote code under Vicente supervision, idea was his",
+    "en": "For ESA-ADB Audit, the idea for the memory system was Vicente's, and AI agents wrote the code under his supervision.",
+    "es": "En ESA-ADB Audit, la idea del sistema de memoria fue de Vicente y los agentes de IA escribieron el código bajo su supervisión.",
+    "link": {
+      "url": "https://github.com/vicennpacheco/esa-adb-audit",
+      "labelEn": "ESA-ADB Audit on GitHub",
+      "labelEs": "ESA-ADB Audit en GitHub"
+    },
+    "sources": [
+      "sitio/index.html:L227"
+    ]
+  },
+  {
+    "id": "ast-overview",
+    "topic": "AST-Navigator-MCP what it is and why it exists, syntax tree navigation for AI agents",
+    "en": "AST-Navigator-MCP is a Model Context Protocol server that lets LLM agents navigate JavaScript and TypeScript repositories through their syntax tree instead of reading whole files. It cuts context tokens with line-numbered outlines and avoids false hits from comments or strings.",
+    "es": "AST-Navigator-MCP es un servidor del Model Context Protocol que permite a agentes LLM navegar repositorios JavaScript y TypeScript por su árbol sintáctico en lugar de leer archivos enteros. Reduce el consumo de tokens con esquemas por líneas y evita falsos positivos en comentarios o cadenas.",
+    "link": {
+      "url": "https://github.com/vicennpacheco/AST-Navigator-MCP",
+      "labelEn": "AST-Navigator-MCP on GitHub",
+      "labelEs": "AST-Navigator-MCP en GitHub"
+    },
+    "sources": [
+      "sitio/index.html:L236-L238",
+      "https://github.com/vicennpacheco/AST-Navigator-MCP/blob/main/README.md#L14-L20"
+    ]
+  },
+  {
+    "id": "ast-tools",
+    "topic": "AST-Navigator-MCP how it works: Tree-sitter 0.25 and its three read-only tools",
+    "en": "It parses JS, JSX, TS, TSX and .d.ts files with native Tree-sitter 0.25—even when code does not compile—and exposes three read-only tools: get_file_structure, find_definition and analyze_dependencies. Every tool returns both a compact Markdown view and typed structuredContent validated with Zod.",
+    "es": "Analiza archivos JS, JSX, TS, TSX y .d.ts con Tree-sitter 0.25 nativo —incluso si el código no compila— y ofrece tres herramientas de solo lectura: get_file_structure, find_definition y analyze_dependencies. Cada herramienta devuelve tanto una vista compacta en Markdown como structuredContent tipado y validado con Zod.",
+    "link": {
+      "url": "https://github.com/vicennpacheco/AST-Navigator-MCP",
+      "labelEn": "AST-Navigator-MCP on GitHub",
+      "labelEs": "AST-Navigator-MCP en GitHub"
+    },
+    "sources": [
+      "https://github.com/vicennpacheco/AST-Navigator-MCP/blob/main/README.md#L42-L54"
+    ]
+  },
+  {
+    "id": "ast-stack",
+    "topic": "AST-Navigator-MCP tech stack: TypeScript strict, Node.js 22+, MCP SDK, Zod, Tree-sitter, MIT",
+    "en": "AST-Navigator-MCP is built in strict TypeScript for Node.js 22 or later with a small runtime stack: @modelcontextprotocol/sdk, zod, tree-sitter, tree-sitter-javascript and tree-sitter-typescript. It speaks JSON-RPC over stdio (logging only to stderr) and is licensed under MIT.",
+    "es": "AST-Navigator-MCP está desarrollado en TypeScript estricto para Node.js 22 o superior con un conjunto mínimo de dependencias: @modelcontextprotocol/sdk, zod, tree-sitter, tree-sitter-javascript y tree-sitter-typescript. Habla JSON-RPC por stdio (con registros solo en stderr) y usa licencia MIT.",
+    "link": {
+      "url": "https://github.com/vicennpacheco/AST-Navigator-MCP",
+      "labelEn": "AST-Navigator-MCP on GitHub",
+      "labelEs": "AST-Navigator-MCP en GitHub"
+    },
+    "sources": [
+      "sitio/index.html:L237",
+      "https://github.com/vicennpacheco/AST-Navigator-MCP/blob/main/README.md#L232",
+      "https://github.com/vicennpacheco/AST-Navigator-MCP/blob/main/README.md#L322",
+      "https://github.com/vicennpacheco/AST-Navigator-MCP/blob/main/README.md#L436",
+      "https://github.com/vicennpacheco/AST-Navigator-MCP/blob/main/README.md#L455"
+    ]
+  },
+  {
+    "id": "ast-security",
+    "topic": "AST-Navigator-MCP security sandbox, flood-resistant stdio transport, 71 tests, mutation testing",
+    "en": "Access is isolated by a canonical-path PathPolicy sandbox without existence oracles, single-handle file reads and a hardened stdio transport capped at 10 MiB frames, 32 MiB outbound queue and 64 consecutive error replies. It has 71 tests across 13 suites (70 passed and 1 skipped on Windows for O_NOFOLLOW), backed by mutation testing.",
+    "es": "El acceso queda aislado mediante un sandbox PathPolicy por ruta canónica sin oráculos de existencia, lecturas con un único descriptor de archivo y un transporte stdio endurecido con límites de 10 MiB por trama, 32 MiB en cola de salida y 64 errores consecutivos. Suma 71 pruebas en 13 bloques (70 pasadas y 1 omitida en Windows por O_NOFOLLOW), verificadas con pruebas de mutación.",
+    "link": {
+      "url": "https://github.com/vicennpacheco/AST-Navigator-MCP",
+      "labelEn": "AST-Navigator-MCP on GitHub",
+      "labelEs": "AST-Navigator-MCP en GitHub"
+    },
+    "sources": [
+      "sitio/index.html:L238",
+      "https://github.com/vicennpacheco/AST-Navigator-MCP/blob/main/README.md#L250-L314",
+      "https://github.com/vicennpacheco/AST-Navigator-MCP/blob/main/README.md#L423-L432"
+    ]
+  },
+  {
+    "id": "ast-limits",
+    "topic": "AST-Navigator-MCP limitations: definitions not usages, single-file deps, 2 MiB and 20000 file caps, Windows O_NOFOLLOW",
+    "en": "AST-Navigator-MCP finds declarations rather than usages, inspects dependencies one file at a time, and does not read tsconfig paths, package.json exports, #imports or .gitignore. It skips files over 2 MiB and stops scans at 20,000 files; on Windows O_NOFOLLOW is unavailable, and hardlinks pointing outside allowed roots cannot be detected at the OS level.",
+    "es": "AST-Navigator-MCP busca declaraciones y no usos, analiza dependencias de un archivo cada vez y no lee paths de tsconfig, exports de package.json, #imports ni .gitignore. Omite archivos de más de 2 MiB y detiene el escaneo en 20.000 archivos; en Windows no existe O_NOFOLLOW y el sistema operativo no permite detectar enlaces duros hacia fuera de las raíces permitidas.",
+    "link": {
+      "url": "https://github.com/vicennpacheco/AST-Navigator-MCP",
+      "labelEn": "AST-Navigator-MCP on GitHub",
+      "labelEs": "AST-Navigator-MCP en GitHub"
+    },
+    "sources": [
+      "https://github.com/vicennpacheco/AST-Navigator-MCP/blob/main/README.md#L442-L449"
+    ]
+  },
+  {
+    "id": "nidly-overview",
+    "topic": "Nidly baby-tracker what it is, mobile-first PWA for families to log baby day in real time",
+    "en": "Nidly (repository baby-tracker) is an installable, mobile-first PWA that lets families log a baby's feedings, diapers, sleep, growth and health in at most 3 taps, one-handed and in low light. Whatever one caregiver logs updates across every other family member's phone in real time.",
+    "es": "Nidly (repositorio baby-tracker) es una PWA instalable pensada primero para móvil que permite a las familias registrar tomas, pañales, sueño, crecimiento y salud de su bebé en como máximo 3 toques, con una mano y con poca luz. Lo que registra una persona aparece en tiempo real en el teléfono del resto de cuidadores.",
+    "link": {
+      "url": "https://github.com/vicennpacheco/baby-tracker",
+      "labelEn": "Nidly (baby-tracker) on GitHub",
+      "labelEs": "Nidly (baby-tracker) en GitHub"
+    },
+    "sources": [
+      "sitio/index.html:L312-L314",
+      "https://github.com/vicennpacheco/baby-tracker/blob/main/README.md#L5",
+      "https://github.com/vicennpacheco/baby-tracker/blob/main/README.md#L23-L27"
+    ]
+  },
+  {
+    "id": "nidly-status",
+    "topic": "Nidly production status since October 2026, one real family iOS Android, K0-K9 SaaS roadmap",
+    "en": "The MVP (\"Métricas Bebé\") has been in production since 2026-10-10 and is used by one real family on both iOS and Android. Its evolution into the multi-tenant Nidly SaaS was approved on 2026-10-24, with phase K0 (foundations, staging, CI/CD) in progress before phases K1 to K9.",
+    "es": "El MVP («Métricas Bebé») está en producción desde el 10 de octubre de 2026 y lo usa una familia real en iOS y Android. Su evolución hacia el SaaS multi-tenant Nidly se aprobó el 24 de octubre de 2026, con la fase K0 (cimientos, staging y CI/CD) en curso antes de las fases K1 a K9.",
+    "link": {
+      "url": "https://github.com/vicennpacheco/baby-tracker",
+      "labelEn": "Nidly (baby-tracker) on GitHub",
+      "labelEs": "Nidly (baby-tracker) en GitHub"
+    },
+    "sources": [
+      "sitio/index.html:L315",
+      "https://github.com/vicennpacheco/baby-tracker/blob/main/README.md#L7",
+      "https://github.com/vicennpacheco/baby-tracker/blob/main/README.md#L222-L240"
+    ]
+  },
+  {
+    "id": "nidly-how",
+    "topic": "Nidly architecture, Server Components, Server Actions, private Realtime Broadcast, concurrency",
+    "en": "Reads run in Server Components with Prisma and writes go through Server Actions checking auth, Zod schemas and Prisma with no internal REST API. A Postgres trigger sends only {table, op} over a private Broadcast channel so devices re-read from the server without health data over WebSockets, while a partial unique index and client UUIDs handle concurrent naps and double taps.",
+    "es": "Las lecturas se hacen en Server Components con Prisma y las escrituras pasan por Server Actions que validan sesión, esquemas Zod y Prisma sin API REST interna. Un trigger de Postgres envía solo {table, op} por un canal privado Broadcast para que cada dispositivo relea del servidor sin datos de salud por WebSocket, mientras un índice único parcial y UUIDs del cliente resuelven siestas simultáneas y dobles toques.",
+    "link": {
+      "url": "https://github.com/vicennpacheco/baby-tracker",
+      "labelEn": "Nidly (baby-tracker) on GitHub",
+      "labelEs": "Nidly (baby-tracker) en GitHub"
+    },
+    "sources": [
+      "https://github.com/vicennpacheco/baby-tracker/blob/main/README.md#L62-L66",
+      "https://github.com/vicennpacheco/baby-tracker/blob/main/README.md#L135-L139"
+    ]
+  },
+  {
+    "id": "nidly-stack",
+    "topic": "Nidly technologies: Next.js 16, React 19, TypeScript, Tailwind 4, shadcn/ui, Supabase Postgres, Prisma 7, Zod 4, Vitest, Vercel EU",
+    "en": "Nidly's production stack uses Next.js 16 (App Router), React 19, strict TypeScript, Tailwind CSS 4, shadcn/ui, Supabase PostgreSQL (eu-west-3), Prisma 7, Supabase Auth and Realtime, Zod 4, date-fns and Vitest, hosted on Vercel in Paris (cdg1) on Node.js 24 LTS.",
+    "es": "El stack en producción de Nidly usa Next.js 16 (App Router), React 19, TypeScript estricto, Tailwind CSS 4, shadcn/ui, Supabase PostgreSQL (eu-west-3), Prisma 7, Supabase Auth y Realtime, Zod 4, date-fns y Vitest, desplegado en Vercel en París (cdg1) sobre Node.js 24 LTS.",
+    "link": {
+      "url": "https://github.com/vicennpacheco/baby-tracker",
+      "labelEn": "Nidly (baby-tracker) on GitHub",
+      "labelEs": "Nidly (baby-tracker) en GitHub"
+    },
+    "sources": [
+      "sitio/index.html:L313",
+      "https://github.com/vicennpacheco/baby-tracker/blob/main/README.md#L84-L106"
+    ]
+  },
+  {
+    "id": "nidly-quality",
+    "topic": "Nidly security, privacy in EU, RLS, 545 tests, mutation checks, WCAG AA, 85 ADRs",
+    "en": "Nidly keeps data and compute in the EU, applies Row Level Security on every table with the Data API disabled, and uses a hand-written service worker that never caches family data. It has 545 tests (including integration tests against real Postgres), mutation checks on security barriers, verified WCAG AA accessibility and 85 documented architecture decisions.",
+    "es": "Nidly mantiene datos y cómputo en la UE, aplica RLS en todas las tablas con la Data API desactivada y usa un service worker manual que nunca almacena datos familiares. Cuenta con 545 pruebas (incluidas pruebas de integración contra Postgres real), comprobaciones de mutación para cada barrera de seguridad, accesibilidad WCAG AA verificada y 85 decisiones de arquitectura documentadas.",
+    "link": {
+      "url": "https://github.com/vicennpacheco/baby-tracker",
+      "labelEn": "Nidly (baby-tracker) on GitHub",
+      "labelEs": "Nidly (baby-tracker) en GitHub"
+    },
+    "sources": [
+      "https://github.com/vicennpacheco/baby-tracker/blob/main/README.md#L28-L31",
+      "https://github.com/vicennpacheco/baby-tracker/blob/main/README.md#L67-L78"
+    ]
+  },
+  {
+    "id": "nidly-limits",
+    "topic": "Nidly limitations, no medical diagnoses, features still planned in phases K1-K9",
+    "en": "Nidly is strictly a logging tool and never gives medical advice or diagnoses. Multi-tenant roles, i18n, family chat, WHO growth percentiles, pediatrician PDF reports, AI/voice logging, sleep predictions, final icons and the Lighthouse ≥ 90 target are planned in phases K1 to K9 rather than live in production.",
+    "es": "Nidly es solo una herramienta de registro y nunca ofrece diagnósticos ni consejo médico. Los roles multi-tenant, la internacionalización, el chat familiar, los percentiles OMS, los informes PDF para el pediatra, el asistente con IA o voz, la predicción de sueño, los iconos finales y el objetivo de Lighthouse ≥ 90 están planificados para las fases K1 a K9, no en producción todavía.",
+    "link": {
+      "url": "https://github.com/vicennpacheco/baby-tracker",
+      "labelEn": "Nidly (baby-tracker) on GitHub",
+      "labelEs": "Nidly (baby-tracker) en GitHub"
+    },
+    "sources": [
+      "https://github.com/vicennpacheco/baby-tracker/blob/main/README.md#L32",
+      "https://github.com/vicennpacheco/baby-tracker/blob/main/README.md#L46-L56",
+      "https://github.com/vicennpacheco/baby-tracker/blob/main/README.md#L216-L240"
+    ]
+  },
+  {
+    "id": "qabot-overview",
+    "topic": "QA-Bot what it is and purpose, autonomous CLI web quality auditor",
+    "en": "QA-Bot is an autonomous TypeScript command-line tool that crawls websites—including private areas behind a login—and flags JavaScript console errors, broken network requests (HTTP ≥ 400) and failing forms. It exports findings to the terminal, JSON or HTML reports.",
+    "es": "QA-Bot es una herramienta CLI autónoma en TypeScript que rastrea sitios web —incluidas áreas privadas tras un inicio de sesión— y detecta errores de consola JavaScript, peticiones rotas (HTTP ≥ 400) y formularios que fallan. Exporta los hallazgos en consola, JSON o HTML.",
+    "link": {
+      "url": "https://github.com/vicennpacheco/QA-Bot",
+      "labelEn": "QA-Bot on GitHub",
+      "labelEs": "QA-Bot en GitHub"
+    },
+    "sources": [
+      "sitio/index.html:L360-L362",
+      "https://github.com/vicennpacheco/QA-Bot/blob/main/README.md#L16-L22"
+    ]
+  },
+  {
+    "id": "qabot-how",
+    "topic": "QA-Bot how crawling, auditing and reporting work, BFS crawler, depth limit, AuditReport",
+    "en": "QA-Bot crawls internal same-domain http/https links using breadth-first search (BFS) with a visited Set and configurable --depth (default 1), discarding anchor fragments. An auditor listens to page console errors and responses with status ≥ 400, consolidating every finding into one AuditReport object.",
+    "es": "QA-Bot recorre enlaces internos http/https del mismo dominio con búsqueda en anchura (BFS), un Set de URLs visitadas y profundidad configurable mediante --depth (por defecto 1), descartando anclas. Un auditor escucha errores de consola y respuestas con estado ≥ 400 y consolida todos los hallazgos en un único objeto AuditReport.",
+    "link": {
+      "url": "https://github.com/vicennpacheco/QA-Bot",
+      "labelEn": "QA-Bot on GitHub",
+      "labelEs": "QA-Bot en GitHub"
+    },
+    "sources": [
+      "https://github.com/vicennpacheco/QA-Bot/blob/main/README.md#L144",
+      "https://github.com/vicennpacheco/QA-Bot/blob/main/README.md#L177-L185",
+      "https://github.com/vicennpacheco/QA-Bot/blob/main/README.md#L204-L205"
+    ]
+  },
+  {
+    "id": "qabot-auth-chaos",
+    "topic": "QA-Bot v2.0 authentication storageState and Chaos Monkey form testing with isolated browser context",
+    "en": "With --auth-url, QA-Bot v2.0 logs in using an isolated temporary browser, verifies success heuristically, saves Playwright storageState to output/auth.json and injects it into later contexts. In Chaos Monkey mode (--interact), it tests each form in a fresh isolated browser context so form redirects never disrupt the main crawl.",
+    "es": "Con --auth-url, QA-Bot v2.0 inicia sesión en un navegador temporal aislado, verifica el acceso de forma heurística, guarda el estado con storageState de Playwright en output/auth.json y lo inyecta en los contextos siguientes. En modo Chaos Monkey (--interact), prueba cada formulario en un contexto aislado temporal para que las redirecciones no rompan el rastreo principal.",
+    "link": {
+      "url": "https://github.com/vicennpacheco/QA-Bot",
+      "labelEn": "QA-Bot on GitHub",
+      "labelEs": "QA-Bot en GitHub"
+    },
+    "sources": [
+      "https://github.com/vicennpacheco/QA-Bot/blob/main/README.md#L156-L165",
+      "https://github.com/vicennpacheco/QA-Bot/blob/main/README.md#L187-L202"
+    ]
+  },
+  {
+    "id": "qabot-stack",
+    "topic": "QA-Bot technologies: TypeScript, Playwright, Node.js 18+ ESM, Commander, Chalk, Ora, MIT",
+    "en": "QA-Bot is written in TypeScript on Node.js 18+ (ESM) using Playwright (headless Chromium), Commander for CLI flags, Chalk for colored output and Ora for spinners. It is distributed under the MIT License.",
+    "es": "QA-Bot está escrito en TypeScript sobre Node.js 18+ (ESM) con Playwright (Chromium headless), Commander para argumentos CLI, Chalk para salida coloreada y Ora para indicadores de progreso. Se distribuye bajo licencia MIT.",
+    "link": {
+      "url": "https://github.com/vicennpacheco/QA-Bot",
+      "labelEn": "QA-Bot on GitHub",
+      "labelEs": "QA-Bot en GitHub"
+    },
+    "sources": [
+      "sitio/index.html:L361",
+      "https://github.com/vicennpacheco/QA-Bot/blob/main/README.md#L30-L43",
+      "https://github.com/vicennpacheco/QA-Bot/blob/main/README.md#L240"
+    ]
+  },
+  {
+    "id": "qabot-limits",
+    "topic": "QA-Bot limitations and security caveats: heuristic login and form filling, QA_PASSWORD vs CLI flag, auth.json cookies",
+    "en": "QA-Bot detects login fields and fills forms heuristically (email as test@bot.com and text or textarea as \"Prueba E2E\", skipping hidden and disabled inputs). Its README recommends supplying passwords via the QA_PASSWORD environment variable instead of --password so credentials stay out of shell history, and notes that output/auth.json holds ephemeral real session cookies (excluded by .gitignore).",
+    "es": "QA-Bot detecta campos de login y rellena formularios de forma heurística (email con test@bot.com y texto o textarea con «Prueba E2E», ignorando campos ocultos o deshabilitados). Su README recomienda pasar la contraseña mediante la variable de entorno QA_PASSWORD en vez de --password para no dejarla en el historial del shell, y advierte que output/auth.json guarda cookies de sesión reales efímeras (excluidas en .gitignore).",
+    "link": {
+      "url": "https://github.com/vicennpacheco/QA-Bot",
+      "labelEn": "QA-Bot on GitHub",
+      "labelEs": "QA-Bot en GitHub"
+    },
+    "sources": [
+      "https://github.com/vicennpacheco/QA-Bot/blob/main/README.md#L117-L125",
+      "https://github.com/vicennpacheco/QA-Bot/blob/main/README.md#L166",
+      "https://github.com/vicennpacheco/QA-Bot/blob/main/README.md#L195-L198"
+    ]
+  }
+]
