@@ -1,5 +1,5 @@
 import { DurableObject } from "cloudflare:workers";
-import { hmacSha256Hex } from "./security.js";
+import { hmacSha256Hex, normalizeClientIp } from "./security.js";
 
 const DAY_MS = 86_400_000;
 const MINUTE_MS = 60_000;
@@ -26,6 +26,11 @@ export class QuotaGuard extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
     this.sql = ctx.storage.sql;
+    this.cachedDay = null;
+    this.cachedSaltHex = null;
+    this.cachedGlobalCount = 0;
+    this.lastPurgedMinute = -1;
+
     this.sql.exec(`
       CREATE TABLE IF NOT EXISTS daily_salt (
         day TEXT PRIMARY KEY,
@@ -50,22 +55,41 @@ export class QuotaGuard extends DurableObject {
     `);
   }
 
-  #getOrRotateSalt(day, minuteBucket) {
+  #ensureDayState(day, minuteBucket) {
+    if (this.cachedDay === day && this.cachedSaltHex !== null) {
+      if (minuteBucket > this.lastPurgedMinute) {
+        this.sql.exec("DELETE FROM visitor_minute WHERE minute_bucket < ?", minuteBucket);
+        this.lastPurgedMinute = minuteBucket;
+      }
+      return { saltHex: this.cachedSaltHex, rotated: false };
+    }
+
     return this.ctx.storage.transactionSync(() => {
-      // Purge previous days and expired minute buckets automatically.
       this.sql.exec("DELETE FROM daily_salt WHERE day <> ?", day);
       this.sql.exec("DELETE FROM global_daily WHERE day <> ?", day);
       this.sql.exec("DELETE FROM visitor_daily WHERE day <> ?", day);
       this.sql.exec("DELETE FROM visitor_minute WHERE minute_bucket < ?", minuteBucket);
+      this.lastPurgedMinute = minuteBucket;
 
-      const rows = this.sql.exec("SELECT salt_hex FROM daily_salt WHERE day = ?", day).toArray();
-      if (rows.length === 1) {
-        return { saltHex: rows[0].salt_hex, rotated: false };
+      const saltRows = this.sql.exec("SELECT salt_hex FROM daily_salt WHERE day = ?", day).toArray();
+      let saltHex;
+      let rotated = false;
+      if (saltRows.length === 1) {
+        saltHex = saltRows[0].salt_hex;
+      } else {
+        saltHex = randomHex(32);
+        this.sql.exec("INSERT INTO daily_salt (day, salt_hex) VALUES (?, ?)", day, saltHex);
+        rotated = true;
       }
 
-      const saltHex = randomHex(32);
-      this.sql.exec("INSERT INTO daily_salt (day, salt_hex) VALUES (?, ?)", day, saltHex);
-      return { saltHex, rotated: true };
+      const globalRow = this.sql
+        .exec("SELECT count FROM global_daily WHERE day = ?", day)
+        .toArray()[0];
+      this.cachedDay = day;
+      this.cachedSaltHex = saltHex;
+      this.cachedGlobalCount = globalRow ? Number(globalRow.count) : 0;
+
+      return { saltHex, rotated };
     });
   }
 
@@ -87,19 +111,41 @@ export class QuotaGuard extends DurableObject {
       this.sql.exec("DELETE FROM visitor_daily WHERE day <> ?", day);
       this.sql.exec("DELETE FROM visitor_minute WHERE minute_bucket < ?", minuteBucket);
     });
+    if (this.cachedDay !== day) {
+      this.cachedDay = null;
+      this.cachedSaltHex = null;
+      this.cachedGlobalCount = 0;
+    }
   }
 
   async reserve({ ip, nowMs = Date.now(), globalLimit, visitorMinuteLimit, visitorDayLimit }) {
-    const safeIp = typeof ip === "string" && ip.trim() ? ip.trim() : "unknown";
     const day = utcDayKey(nowMs);
     const minuteBucket = Math.floor(nowMs / MINUTE_MS);
 
-    const { saltHex, rotated } = this.#getOrRotateSalt(day, minuteBucket);
+    // Fast path: once the global daily cap is reached, reject without touching SQLite or WebCrypto.
+    if (this.cachedDay === day && this.cachedGlobalCount >= globalLimit) {
+      return {
+        allowed: false,
+        scope: "global_day",
+        retryAfter: Math.max(1, Math.ceil((nextUtcMidnightMs(nowMs) - nowMs) / 1000)),
+      };
+    }
+
+    const { saltHex, rotated } = this.#ensureDayState(day, minuteBucket);
     if (rotated) {
       await this.#scheduleDailyPurge(nowMs);
     }
 
-    const visitorHash = await hmacSha256Hex(saltHex, safeIp);
+    if (this.cachedGlobalCount >= globalLimit) {
+      return {
+        allowed: false,
+        scope: "global_day",
+        retryAfter: Math.max(1, Math.ceil((nextUtcMidnightMs(nowMs) - nowMs) / 1000)),
+      };
+    }
+
+    const normalizedIp = normalizeClientIp(ip);
+    const visitorHash = await hmacSha256Hex(saltHex, normalizedIp);
 
     // Atomic check-and-increment with zero awaits inside the transaction.
     return this.ctx.storage.transactionSync(() => {
@@ -107,6 +153,8 @@ export class QuotaGuard extends DurableObject {
         .exec("SELECT count FROM global_daily WHERE day = ?", day)
         .toArray()[0];
       const globalCount = globalRow ? Number(globalRow.count) : 0;
+      this.cachedGlobalCount = globalCount;
+
       if (globalCount >= globalLimit) {
         return {
           allowed: false,
@@ -158,6 +206,8 @@ export class QuotaGuard extends DurableObject {
         minuteBucket,
         visitorHash,
       );
+
+      this.cachedGlobalCount = globalCount + 1;
 
       return {
         allowed: true,

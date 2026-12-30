@@ -57,6 +57,37 @@ export function errorResponse(status, code, message, allowedOrigin = null, extra
   return jsonResponse({ ok: false, error: code, message }, status, allowedOrigin, extraHeaders);
 }
 
+export function normalizeClientIp(rawIp) {
+  if (typeof rawIp !== "string") return "unknown";
+  const ip = rawIp.trim().toLowerCase();
+  if (!ip) return "unknown";
+
+  // Collapse IPv6 addresses to their /64 prefix to prevent trivial address-rotation bypasses.
+  if (ip.includes(":")) {
+    const clean = ip.split("%", 1)[0];
+    const [leftRaw, rightRaw] = clean.split("::");
+    const left = leftRaw ? leftRaw.split(":").filter(Boolean) : [];
+    const right = rightRaw ? rightRaw.split(":").filter(Boolean) : [];
+
+    // Handle IPv4-mapped IPv6 (e.g. ::ffff:203.0.113.10) by extracting IPv4.
+    const lastPart = right[right.length - 1] ?? left[left.length - 1];
+    if (lastPart && lastPart.includes(".")) {
+      return lastPart;
+    }
+
+    const missing = 8 - (left.length + right.length);
+    if (missing < 0) return clean;
+    const full = [...left, ...Array(missing).fill("0"), ...right].map((g) =>
+      g.padStart(4, "0"),
+    );
+    if (full.length === 8) {
+      return `${full.slice(0, 4).join(":")}::/64`;
+    }
+  }
+
+  return ip;
+}
+
 export async function hmacSha256Hex(keyHex, message) {
   const encoder = new TextEncoder();
   const key = await crypto.subtle.importKey(

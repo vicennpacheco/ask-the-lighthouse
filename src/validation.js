@@ -2,16 +2,25 @@ export const MAX_BODY_BYTES = 1024;
 export const MIN_QUESTION_CHARS = 1;
 export const MAX_QUESTION_CHARS = 300;
 
-// Reject C0/C1 control characters and Unicode BiDi override/isolate controls.
-const DISALLOWED_CHARS_RE = /[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/;
+// Reject C0/C1 control chars, BiDi overrides/isolates, and invisible zero-width/BOM chars.
+const DISALLOWED_CHARS_RE = /[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]/;
 
 const SPANISH_HINT_RE =
   /[¿¡áéíóúüñ]|\b(qu[eé]|cu[aá]ndo|cu[aá]l|cu[aá]ntos|d[oó]nde|qui[eé]n|c[oó]mo|por qu[eé]|proyectos?|estudia|idiomas?|sueldo|correo|contacto|disponible|pr[aá]cticas|aver[ií]a|hola|gracias|tiene|hizo|usa|sobre)\b/i;
 
 function isJsonContentType(headerValue) {
   if (!headerValue) return false;
-  const mediaType = headerValue.split(";", 1)[0].trim().toLowerCase();
-  return mediaType === "application/json";
+  const parts = headerValue.split(";");
+  const mediaType = parts[0].trim().toLowerCase();
+  if (mediaType !== "application/json") return false;
+  for (let i = 1; i < parts.length; i += 1) {
+    const param = parts[i].trim().toLowerCase();
+    if (param.startsWith("charset=")) {
+      const value = param.slice("charset=".length).replace(/^"|"$/g, "");
+      if (value !== "utf-8" && value !== "utf8") return false;
+    }
+  }
+  return true;
 }
 
 async function readBodyWithLimit(request, maxBytes) {

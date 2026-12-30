@@ -81,6 +81,19 @@ export function buildClassifierRequest(question) {
   };
 }
 
+const MAX_MODEL_JSON_CHARS = 512;
+
+function safeParseModelJson(text) {
+  if (typeof text !== "string" || text.length === 0 || text.length > MAX_MODEL_JSON_CHARS) {
+    return null;
+  }
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+}
+
 export function extractModelContent(raw) {
   if (!raw || typeof raw !== "object") return null;
 
@@ -90,11 +103,7 @@ export function extractModelContent(raw) {
   if (Array.isArray(payload.choices) && payload.choices.length > 0) {
     const content = payload.choices[0]?.message?.content;
     if (typeof content === "string") {
-      try {
-        return JSON.parse(content);
-      } catch {
-        return null;
-      }
+      return safeParseModelJson(content);
     }
     if (content && typeof content === "object" && !Array.isArray(content)) {
       return content;
@@ -103,11 +112,7 @@ export function extractModelContent(raw) {
   }
 
   if (typeof payload.response === "string") {
-    try {
-      return JSON.parse(payload.response);
-    } catch {
-      return null;
-    }
+    return safeParseModelJson(payload.response);
   }
   if (payload.response && typeof payload.response === "object" && !Array.isArray(payload.response)) {
     return payload.response;
