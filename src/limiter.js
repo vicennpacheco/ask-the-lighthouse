@@ -1,0 +1,169 @@
+import { DurableObject } from "cloudflare:workers";
+import { hmacSha256Hex } from "./security.js";
+
+const DAY_MS = 86_400_000;
+const MINUTE_MS = 60_000;
+
+function utcDayKey(nowMs) {
+  return new Date(nowMs).toISOString().slice(0, 10);
+}
+
+function nextUtcMidnightMs(nowMs) {
+  return (Math.floor(nowMs / DAY_MS) + 1) * DAY_MS;
+}
+
+function randomHex(byteCount = 32) {
+  const bytes = new Uint8Array(byteCount);
+  crypto.getRandomValues(bytes);
+  let hex = "";
+  for (let i = 0; i < bytes.length; i += 1) {
+    hex += bytes[i].toString(16).padStart(2, "0");
+  }
+  return hex;
+}
+
+export class QuotaGuard extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.sql = ctx.storage.sql;
+    this.sql.exec(`
+      CREATE TABLE IF NOT EXISTS daily_salt (
+        day TEXT PRIMARY KEY,
+        salt_hex TEXT NOT NULL
+      );
+      CREATE TABLE IF NOT EXISTS global_daily (
+        day TEXT PRIMARY KEY,
+        count INTEGER NOT NULL
+      );
+      CREATE TABLE IF NOT EXISTS visitor_daily (
+        day TEXT NOT NULL,
+        visitor_hash TEXT NOT NULL,
+        count INTEGER NOT NULL,
+        PRIMARY KEY (day, visitor_hash)
+      );
+      CREATE TABLE IF NOT EXISTS visitor_minute (
+        minute_bucket INTEGER NOT NULL,
+        visitor_hash TEXT NOT NULL,
+        count INTEGER NOT NULL,
+        PRIMARY KEY (minute_bucket, visitor_hash)
+      );
+    `);
+  }
+
+  #getOrRotateSalt(day, minuteBucket) {
+    return this.ctx.storage.transactionSync(() => {
+      // Purge previous days and expired minute buckets automatically.
+      this.sql.exec("DELETE FROM daily_salt WHERE day <> ?", day);
+      this.sql.exec("DELETE FROM global_daily WHERE day <> ?", day);
+      this.sql.exec("DELETE FROM visitor_daily WHERE day <> ?", day);
+      this.sql.exec("DELETE FROM visitor_minute WHERE minute_bucket < ?", minuteBucket);
+
+      const rows = this.sql.exec("SELECT salt_hex FROM daily_salt WHERE day = ?", day).toArray();
+      if (rows.length === 1) {
+        return { saltHex: rows[0].salt_hex, rotated: false };
+      }
+
+      const saltHex = randomHex(32);
+      this.sql.exec("INSERT INTO daily_salt (day, salt_hex) VALUES (?, ?)", day, saltHex);
+      return { saltHex, rotated: true };
+    });
+  }
+
+  async #scheduleDailyPurge(nowMs) {
+    const nextAlarm = nextUtcMidnightMs(nowMs) + 5_000;
+    const currentAlarm = await this.ctx.storage.getAlarm();
+    if (currentAlarm === null || currentAlarm < nowMs) {
+      await this.ctx.storage.setAlarm(nextAlarm);
+    }
+  }
+
+  async alarm() {
+    const nowMs = Date.now();
+    const day = utcDayKey(nowMs);
+    const minuteBucket = Math.floor(nowMs / MINUTE_MS);
+    this.ctx.storage.transactionSync(() => {
+      this.sql.exec("DELETE FROM daily_salt WHERE day <> ?", day);
+      this.sql.exec("DELETE FROM global_daily WHERE day <> ?", day);
+      this.sql.exec("DELETE FROM visitor_daily WHERE day <> ?", day);
+      this.sql.exec("DELETE FROM visitor_minute WHERE minute_bucket < ?", minuteBucket);
+    });
+  }
+
+  async reserve({ ip, nowMs = Date.now(), globalLimit, visitorMinuteLimit, visitorDayLimit }) {
+    const safeIp = typeof ip === "string" && ip.trim() ? ip.trim() : "unknown";
+    const day = utcDayKey(nowMs);
+    const minuteBucket = Math.floor(nowMs / MINUTE_MS);
+
+    const { saltHex, rotated } = this.#getOrRotateSalt(day, minuteBucket);
+    if (rotated) {
+      await this.#scheduleDailyPurge(nowMs);
+    }
+
+    const visitorHash = await hmacSha256Hex(saltHex, safeIp);
+
+    // Atomic check-and-increment with zero awaits inside the transaction.
+    return this.ctx.storage.transactionSync(() => {
+      const globalRow = this.sql
+        .exec("SELECT count FROM global_daily WHERE day = ?", day)
+        .toArray()[0];
+      const globalCount = globalRow ? Number(globalRow.count) : 0;
+      if (globalCount >= globalLimit) {
+        return {
+          allowed: false,
+          scope: "global_day",
+          retryAfter: Math.max(1, Math.ceil((nextUtcMidnightMs(nowMs) - nowMs) / 1000)),
+        };
+      }
+
+      const dayRow = this.sql
+        .exec("SELECT count FROM visitor_daily WHERE day = ? AND visitor_hash = ?", day, visitorHash)
+        .toArray()[0];
+      const visitorDayCount = dayRow ? Number(dayRow.count) : 0;
+      if (visitorDayCount >= visitorDayLimit) {
+        return {
+          allowed: false,
+          scope: "visitor_day",
+          retryAfter: Math.max(1, Math.ceil((nextUtcMidnightMs(nowMs) - nowMs) / 1000)),
+        };
+      }
+
+      const minuteRow = this.sql
+        .exec(
+          "SELECT count FROM visitor_minute WHERE minute_bucket = ? AND visitor_hash = ?",
+          minuteBucket,
+          visitorHash,
+        )
+        .toArray()[0];
+      const visitorMinuteCount = minuteRow ? Number(minuteRow.count) : 0;
+      if (visitorMinuteCount >= visitorMinuteLimit) {
+        const nextMinuteMs = (minuteBucket + 1) * MINUTE_MS;
+        return {
+          allowed: false,
+          scope: "visitor_minute",
+          retryAfter: Math.max(1, Math.ceil((nextMinuteMs - nowMs) / 1000)),
+        };
+      }
+
+      this.sql.exec(
+        "INSERT INTO global_daily (day, count) VALUES (?, 1) ON CONFLICT(day) DO UPDATE SET count = count + 1",
+        day,
+      );
+      this.sql.exec(
+        "INSERT INTO visitor_daily (day, visitor_hash, count) VALUES (?, ?, 1) ON CONFLICT(day, visitor_hash) DO UPDATE SET count = count + 1",
+        day,
+        visitorHash,
+      );
+      this.sql.exec(
+        "INSERT INTO visitor_minute (minute_bucket, visitor_hash, count) VALUES (?, ?, 1) ON CONFLICT(minute_bucket, visitor_hash) DO UPDATE SET count = count + 1",
+        minuteBucket,
+        visitorHash,
+      );
+
+      return {
+        allowed: true,
+        scope: "ok",
+        retryAfter: 0,
+      };
+    });
+  }
+}

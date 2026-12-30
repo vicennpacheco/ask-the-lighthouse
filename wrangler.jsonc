@@ -1,0 +1,60 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "ask-the-lighthouse",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "ai": {
+    "binding": "AI",
+    "remote": true
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "QUOTA_GUARD",
+        "class_name": "QuotaGuard"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["QuotaGuard"]
+    }
+  ],
+  "vars": {
+    "ALLOWED_ORIGIN": "https://vicennpacheco.github.io",
+    "AI_MODEL": "@cf/google/gemma-4-26b-a4b-it",
+    "ENABLED": "true",
+    "DAILY_GLOBAL_LIMIT": "350",
+    "VISITOR_MINUTE_LIMIT": "5",
+    "VISITOR_DAY_LIMIT": "30",
+    "AI_TIMEOUT_MS": "10000"
+  },
+  "env": {
+    "dev": {
+      "ai": {
+        "binding": "AI",
+        "remote": true
+      },
+      "durable_objects": {
+        "bindings": [
+          {
+            "name": "QUOTA_GUARD",
+            "class_name": "QuotaGuard"
+          }
+        ]
+      },
+      "vars": {
+        "ALLOWED_ORIGIN": "http://127.0.0.1:4173",
+        "DEV_ALLOWED_ORIGINS": "http://localhost:4173,http://127.0.0.1:4173,http://localhost:8000,http://127.0.0.1:8000",
+        "AI_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "ENABLED": "true",
+        "DAILY_GLOBAL_LIMIT": "160",
+        "VISITOR_MINUTE_LIMIT": "5",
+        "VISITOR_DAY_LIMIT": "30",
+        "AI_TIMEOUT_MS": "10000"
+      }
+    }
+  }
+}
