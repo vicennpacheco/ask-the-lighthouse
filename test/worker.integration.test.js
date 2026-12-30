@@ -177,6 +177,17 @@ describe("Worker + SQLite Durable Object integration", () => {
     expect(aiRun).toHaveBeenCalledTimes(GLOBAL_CAP);
   });
 
+  it("schedules the next purge when the alarm fires on a day that already has data", async () => {
+    const stub = env.QUOTA_GUARD.get(env.QUOTA_GUARD.idFromName(`alarm-${crypto.randomUUID()}`));
+    await stub.reserve({ ip: "203.0.113.5", globalLimit: 9, visitorMinuteLimit: 5, visitorDayLimit: 9 });
+    const next = await runInDurableObject(stub, async (instance, state) => {
+      await state.storage.deleteAlarm();
+      await instance.alarm();
+      return state.storage.getAlarm();
+    });
+    expect(next).toBeGreaterThan(Date.now());
+  });
+
   it("never stores raw IPs in SQLite, rotates daily salt, and purges old days", async () => {
     const objectName = `privacy-${crypto.randomUUID()}`;
     const testEnv = buildEnv({ QUOTA_OBJECT_NAME: objectName });

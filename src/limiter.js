@@ -116,6 +116,9 @@ export class QuotaGuard extends DurableObject {
       this.cachedSaltHex = null;
       this.cachedGlobalCount = 0;
     }
+    // Visits may have arrived before this alarm: their data must be deleted tomorrow too.
+    const hasTodayData = this.sql.exec("SELECT 1 FROM daily_salt LIMIT 1").toArray().length > 0;
+    if (hasTodayData) await this.ctx.storage.setAlarm(nextUtcMidnightMs(nowMs) + 5_000);
   }
 
   async reserve({ ip, nowMs = Date.now(), globalLimit, visitorMinuteLimit, visitorDayLimit }) {
@@ -153,7 +156,8 @@ export class QuotaGuard extends DurableObject {
         .exec("SELECT count FROM global_daily WHERE day = ?", day)
         .toArray()[0];
       const globalCount = globalRow ? Number(globalRow.count) : 0;
-      this.cachedGlobalCount = globalCount;
+      // A request that started before midnight must not overwrite the new day's cached count.
+      if (this.cachedDay === day) this.cachedGlobalCount = globalCount;
 
       if (globalCount >= globalLimit) {
         return {
@@ -207,7 +211,7 @@ export class QuotaGuard extends DurableObject {
         visitorHash,
       );
 
-      this.cachedGlobalCount = globalCount + 1;
+      if (this.cachedDay === day) this.cachedGlobalCount = globalCount + 1;
 
       return {
         allowed: true,

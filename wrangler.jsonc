@@ -4,6 +4,9 @@
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
+  "preview_urls": false,
+  // No request logs: they could contain visitor data.
+  "observability": { "enabled": false },
   "ai": {
     "binding": "AI",
     "remote": true
@@ -48,7 +51,7 @@
       "vars": {
         "ALLOWED_ORIGIN": "http://127.0.0.1:4173",
         "DEV_ALLOWED_ORIGINS": "http://localhost:4173,http://127.0.0.1:4173,http://localhost:8000,http://127.0.0.1:8000",
-        "AI_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "AI_MODEL": "@cf/google/gemma-4-26b-a4b-it",
         "ENABLED": "true",
         "DAILY_GLOBAL_LIMIT": "160",
         "VISITOR_MINUTE_LIMIT": "5",
